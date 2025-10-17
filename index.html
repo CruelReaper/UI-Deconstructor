@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Deconstructor - Learn HTML Structure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            UI Deconstructor
+        </div>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Visualize & Understand HTML Structure</h1>
+            <p>Upload any HTML file and see its DOM structure in an interactive tree view. Perfect for students learning web development!</p>
+            <button class="cta-btn" id="try-now">
+                <i class="fas fa-bolt"></i>
+                Try It Now
+            </button>
+        </section>
+
+        <!-- Main Tool Section -->
+        <section class="container">
+            <!-- Upload Panel -->
+            <div class="card">
+                <h2><i class="fas fa-file-upload"></i> Upload HTML</h2>
+                <div class="upload-area" id="drop-area">
+                    <input type="file" id="file-input" accept=".html,.htm" hidden>
+                    <label for="file-input">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Drag & Drop your HTML file here</p>
+                        <p>or click to browse</p>
+                        <p class="file-name" id="file-name">No file selected</p>
+                    </label>
+                </div>
+                <div class="text-center mt-2">
+                    <button class="btn" id="deconstruct-btn" disabled>
+                        <i class="fas fa-code"></i>
+                        Deconstruct UI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="card">
+                <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <i class="fas fa-desktop"></i>
+                        <span>Rendered Output</span>
+                    </div>
+                    <div class="preview-content" id="preview-content">
+                        <p class="text-center">Upload an HTML file to see the preview here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOM Tree Panel -->
+            <div class="card">
+                <h2><i class="fas fa-sitemap"></i> DOM Tree Structure</h2>
+                <div class="dom-tree" id="dom-tree">
+                    <p class="text-center">The DOM tree will appear here after uploading an HTML file</p>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="card">
+                <h2><i class="fas fa-lightbulb"></i> Learning Tips</h2>
+                <ul style="padding-left: 1.5rem;">
+                    <li>Click on any element in the DOM tree to highlight it in the preview</li>
+                    <li>Elements are color-coded for easy identification</li>
+                    <li>Expand/collapse nodes to explore nested structures</li>
+                    <li>Try uploading your own HTML files to see their structure</li>
+                </ul>
+                <div class="mt-2">
+                    <h3>Color Guide:</h3>
+                    <p><span class="node-tag">Tags</span> - HTML element names</p>
+                    <p><span class="node-attr">Attributes</span> - Element properties</p>
+                    <p><span class="node-value">Values</span> - Attribute values</p>
+                    <p><span class="node-text">Text</span> - Content text nodes</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>Made with ❤️ for students learning web development</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+           
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // File upload functionality
+            const dropArea = document.getElementById('drop-area');
+            const fileInput = document.getElementById('file-input');
+            const fileName = document.getElementById('file-name');
+            const deconstructBtn = document.getElementById('deconstruct-btn');
+            const domTree = document.getElementById('dom-tree');
+            const previewContent = document.getElementById('preview-content');
+            const tryNowBtn = document.getElementById('try-now');
+            
+            let uploadedFileContent = '';
+            
+            // Event listeners for drag and drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropArea.style.borderColor = '#ec4899';
+                dropArea.style.backgroundColor = 'rgba(99, 102, 241, 0.2)';
+            }
+            
+            function unhighlight() {
+                dropArea.style.borderColor = '#6366f1';
+                dropArea.style.backgroundColor = 'transparent';
+            }
+            
+            // Handle dropped files
+            dropArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            });
+            
+            // Handle file selection via button
+            fileInput.addEventListener('change', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                handleFiles(this.files);
+            });
+            
+
+            
+            // Try now button
+            tryNowBtn.addEventListener('click', function() {
+                loadExampleHTML();
+            });
+            
+            function handleFiles(files) {
+                if (files.length > 0) {
+                    const file = files[0];
+                    
+                    // Check if file is HTML
+                    if (!file.name.toLowerCase().endsWith('.html') && 
+                        !file.name.toLowerCase().endsWith('.htm')) {
+                        alert('Please upload a valid HTML file.');
+                        return;
+                    }
+                    
+                    fileName.textContent = file.name;
+                    deconstructBtn.disabled = false;
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        uploadedFileContent = e.target.result;
+                    };
+                    reader.readAsText(file);
+                }
+            }
+            
+            // Deconstruct button click
+            deconstructBtn.addEventListener('click', function() {
+                if (uploadedFileContent) {
+                    processHTML(uploadedFileContent);
+                }
+            });
+            
+            // Load example HTML for demonstration
+            function loadExampleHTML() {
+                const exampleHTML = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Example Page</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            header { background: #6366f1; color: white; padding: 20px; border-radius: 8px; }
+                            nav a { color: white; margin-right: 15px; text-decoration: none; }
+                            .card { background: #f3f4f6; padding: 15px; border-radius: 8px; margin: 15px 0; }
+                            button { background: #6366f1; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+                        </style>
+                    </head>
+                    <body>
+                        <header>
+                            <h1>Welcome to My Webpage</h1>
+                            <nav>
+                                <a href="#">Home</a>
+                                <a href="#">About</a>
+                                <a href="#">Contact</a>
+                            </nav>
+                        </header>
+                        <main>
+                            <section>
+                                <h2>About This Page</h2>
+                                <div class="card">
+                                    <p>This is a sample webpage to demonstrate the UI Deconstructor tool.</p>
+                                    <button>Click Me</button>
+                                </div>
+                            </section>
+                            <section>
+                                <h2>Features</h2>
+                                <ul>
+                                    <li>Responsive Design</li>
+                                    <li>Modern UI</li>
+                                    <li>Easy to Use</li>
+                                </ul>
+                            </section>
+                        </main>
+                        <footer>
+                            <p>&copy; 2023 Example Page</p>
+                        </footer>
+                    </body>
+                    </html>
+                `;
+                
+                fileName.textContent = 'example.html';
+                processHTML(exampleHTML);
+            }
+            
+            // Process the HTML and display DOM tree and preview
+            function processHTML(htmlContent) {
+                // Create a temporary DOM parser
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlContent, 'text/html');
+
+                // Add unique ids to elements
+                let idCounter = 0;
+                function addIds(node) {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        node.setAttribute('data-element-id', idCounter++);
+                        for (let child of node.children) {
+                            addIds(child);
+                        }
+                    }
+                }
+                addIds(doc.body);
+
+                // Display preview
+                previewContent.innerHTML = doc.body.innerHTML;
+
+                // Generate DOM tree
+                const tree = generateDOMTree(doc.documentElement);
+                domTree.innerHTML = tree;
+
+                // Add event listeners for expand/collapse and highlighting
+                document.querySelectorAll('.dom-node').forEach(node => {
+                    node.addEventListener('click', function(e) {
+                        e.stopPropagation();
+
+                        // Toggle expand/collapse
+                        if (this.classList.contains('collapsible')) {
+                            this.classList.toggle('expanded');
+                        }
+
+                        // Highlight corresponding element in preview
+                        const elementId = this.getAttribute('data-element-id');
+                        if (elementId) {
+                            highlightElementInPreview(elementId);
+                        }
+                    });
+                });
+            }
+            
+            // Generate DOM tree structure
+            function generateDOMTree(node, depth = 0) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const text = node.textContent.trim();
+                    if (text) {
+                        return `<div class="dom-node" data-element-id="${depth}-text">
+                            <span class="node-text">${escapeHTML(text)}</span>
+                        </div>`;
+                    }
+                    return '';
+                }
+                
+                if (node.nodeType === Node.COMMENT_NODE) {
+                    return `<div class="dom-node" data-element-id="${depth}-comment">
+                        <span class="node-comment">&lt;!-- ${escapeHTML(node.textContent)} --&gt;</span>
+                    </div>`;
+                }
+                
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    return '';
+                }
+                
+                let html = '';
+                const tagName = node.tagName.toLowerCase();
+                const elementId = `${depth}-${tagName}`;
+                
+                // Check if element has child nodes (for collapsible functionality)
+                const hasChildren = node.children.length > 0 || 
+                                   Array.from(node.childNodes).some(n => 
+                                       n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== '');
+                
+                html += `<div class="dom-node ${hasChildren ? 'collapsible' : ''}" data-element-id="${elementId}">`;
+                
+                // Opening tag with attributes
+                html += `<span class="node-tag">&lt;${tagName}</span> `;
+                
+                // Attributes
+                if (node.attributes && node.attributes.length > 0) {
+                    for (let i = 0; i < node.attributes.length; i++) {
+                        const attr = node.attributes[i];
+                        html += `<span class="node-attr">${attr.name}</span>=<span class="node-value">"${escapeHTML(attr.value)}"</span> `;
+                    }
+                }
+                
+                html += `<span class="node-tag">&gt;</span>`;
+                
+                // Child nodes
+                if (hasChildren) {
+                    html += `<div class="node-children">`;
+                    for (let i = 0; i < node.childNodes.length; i++) {
+                        html += generateDOMTree(node.childNodes[i], depth + 1);
+                    }
+                    html += `</div>`;
+                }
+                
+                // Closing tag
+                html += `<span class="node-tag">&lt;/${tagName}&gt;</span>`;
+                
+                html += `</div>`;
+                
+                return html;
+            }
+            
+            // Highlight element in preview
+            function highlightElementInPreview(elementId) {
+                // Remove previous highlights
+                const currentHighlights = previewContent.querySelectorAll('.highlighted');
+                currentHighlights.forEach(el => {
+                    el.classList.remove('highlighted');
+                });
+
+                // Find the element in the preview by data-element-id
+                const el = previewContent.querySelector(`[data-element-id="${elementId}"]`);
+                if (el) {
+                    el.classList.add('highlighted');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+            
+            // Utility function to escape HTML
+            function escapeHTML(text) {
+                return text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+        });
+    </script>
+</body>
+</html>

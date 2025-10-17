@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Deconstructor - About</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            UI Deconstructor
+        </div>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>About UI Deconstructor</h1>
+            <p>Learn how to analyze and understand HTML structures with our interactive tool designed for students and developers.</p>
+        </section>
+
+        <!-- About Content -->
+        <section class="container">
+            <div class="card">
+                <h2><i class="fas fa-lightbulb"></i> What is UI Deconstructor?</h2>
+                <p>UI Deconstructor is an educational tool that helps students visualize and understand the structure of HTML documents. By uploading any HTML file, users can see the Document Object Model (DOM) tree in an interactive format, making it easier to learn web development concepts.</p>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-users"></i> Who is it for?</h2>
+                <ul>
+                    <li>Students learning HTML and CSS</li>
+                    <li>Beginner web developers</li>
+                    <li>Educators teaching web technologies</li>
+                    <li>Anyone interested in understanding web page structure</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-cogs"></i> Features</h2>
+                <ul>
+                    <li>Interactive DOM tree visualization</li>
+                    <li>Live HTML preview</li>
+                    <li>Color-coded elements for easy identification</li>
+                    <li>Expandable/collapsible tree nodes</li>
+                    <li>Highlighting elements in preview</li>
+                    <li>Support for drag-and-drop file upload</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>Made with ❤️ for students learning web development</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+           
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
